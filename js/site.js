@@ -1,34 +1,61 @@
-// 1) ano automático no rodapé
-document.getElementById("ano").textContent = new Date().getFullYear();
+// ano no rodapé
+document.querySelectorAll("[data-ano]").forEach((el) => {
+  el.textContent = new Date().getFullYear();
+});
 
-// 2) tema claro/escuro salvo em localStorage
+// tema: localStorage → preferência do sistema → claro
 const raiz = document.documentElement;
 const botao = document.getElementById("tema");
 const salvo = localStorage.getItem("tema");
-if (salvo === "noturno") raiz.classList.add("noturno");
+
+if (salvo === "noturno") {
+  raiz.classList.add("noturno");
+} else if (
+  !salvo &&
+  window.matchMedia("(prefers-color-scheme: dark)").matches
+) {
+  raiz.classList.add("noturno");
+}
+
+function atualizarBotao() {
+  if (!botao) return;
+  const noturno = raiz.classList.contains("noturno");
+  botao.textContent = noturno ? "☀" : "☾";
+  botao.setAttribute(
+    "aria-label",
+    noturno ? "ativar tema claro" : "ativar tema escuro",
+  );
+  botao.setAttribute("aria-pressed", String(noturno));
+}
+atualizarBotao();
+
 botao?.addEventListener("click", () => {
   raiz.classList.toggle("noturno");
   localStorage.setItem(
     "tema",
     raiz.classList.contains("noturno") ? "noturno" : "claro",
   );
+  atualizarBotao();
 });
 
-// 3) rodapé rotativo (piada/frase) — puro array local
-const frases = [
-  "Erro do mês ainda não corrigido. Paciência.",
-  "Escrito em 3 cafés e 1 crise existencial.",
-  "Se discordar, ótimo. Escreva de volta.",
-  "Nenhum teorema foi ferido nesta produção.",
-];
-const alvo = document.getElementById("rodape-do-dia");
-if (alvo) alvo.textContent = frases[Math.floor(Math.random() * frases.length)];
+// frase rotativa na home
+const alvoFrase = document.getElementById("rodape-do-dia");
+if (alvoFrase) {
+  const frases = [
+    "Se alguém estiver me observando: isto aqui é a prova.",
+    "Escrito entre o trabalho, o estudo e a fuga do paradigma da produção.",
+    "Leio menos do que gostaria. Escrevo mais do que devia.",
+    "Erro do mês: ainda não corrigido. Paciência.",
+    "Se discordar, ótimo. Escreva de volta.",
+  ];
+  alvoFrase.textContent = frases[Math.floor(Math.random() * frases.length)];
+}
 
-// 4) tempo de leitura automático em artigos
-const artigo = document.querySelector("[data-artigo]");
-if (artigo) {
+// tempo de leitura automático em artigos
+document.querySelectorAll("[data-artigo]").forEach((artigo) => {
+  const span = artigo.querySelector(".tempo-leitura");
+  if (!span) return;
   const palavras = artigo.textContent.trim().split(/\s+/).length;
   const min = Math.max(1, Math.round(palavras / 220));
-  const span = document.querySelector(".tempo-leitura");
-  if (span) span.textContent = `${min} min de leitura`;
-}
+  span.textContent = `${min} min de leitura`;
+});

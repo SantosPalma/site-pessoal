@@ -1,42 +1,78 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seu Nome — estudante de matemática, política, história e literatura</title>
-  <link rel="stylesheet" href="css/estilo.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-    <span class="marca">seu-nome.log</span>
-    <nav>
-      <a href="/artigos/">artigos</a>
-      <a href="/resumos/">resumos</a>
-      <a href="/opiniao/">opinião</a>
-      <a href="/sobre.html">sobre</a>
-      <button id="tema" aria-label="alternar tema">☾</button>
-    </nav>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiago Santos Palma — caderno aberto</title>
+    <meta
+      name="description"
+      content="Opiniões, resumos e ensaios de um estudante de matemática, política, história e literatura."
+    />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <a class="marca" href="/">tiago palma</a>
+      <nav>
+        <a href="artigos/">artigos</a>
+        <a href="resumos/">resumos</a>
+        <a href="opiniao/">opinião</a>
+        <a href="sobre.html">sobre</a>
+        <button
+          id="tema"
+          type="button"
+          aria-label="alternar tema"
+          aria-pressed="false"
+        >
+          ☾
+        </button>
+      </nav>
+    </header>
 
-  <main>
-    <h1>Caderno aberto.</h1>
-    <p>Opiniões, resumos e ensaios de um estudante de matemática, política, história e literatura. Sério no conteúdo, menos sério no resto.</p>
+    <main>
+      <h1>Caderno aberto.</h1>
 
-    <h2>Últimos textos</h2>
-    <ul>
-      <li><a href="/artigos/ensaio-01.html">Ensaio nº 01 — sobre X</a> <span class="meta">mar 2025</span></li>
-      <li><a href="/resumos/teorema-x.html">Teorema X, em linguagem comum</a> <span class="meta">fev 2025</span></li>
-    </ul>
+      <blockquote>Escrever é a principal saída.</blockquote>
 
-    <div class="nota" id="rodape-do-dia">— carregando piada —</div>
-  </main>
+      <p>
+        Sou Tiago — estreante na criação literária, interessado no olhar das
+        pessoas, nas suas ações e nos seus preconceitos. Estudo linguagem
+        matemática e história. Leio menos do que gostaria. Gosto de fantasia do
+        mesmo modo que gosto de romances.
+      </p>
+      <p>
+        Aqui vão opiniões, resumos e ensaios. Sério no conteúdo; menos sério no
+        resto.
+        <a href="sobre.html">Quem escreve →</a>
+      </p>
 
-  <footer>
-    feito com café e teimosia · <span id="ano"></span>
-  </footer>
+      <h2>Últimos textos</h2>
+      <ul class="lista">
+        <li>
+          <a href="artigos/">Ensaio nº 01 — em breve</a>
+          <span class="meta">a escrever</span>
+        </li>
+        <li>
+          <a href="resumos/">Resumo — em breve</a>
+          <span class="meta">a escrever</span>
+        </li>
+        <li>
+          <a href="opiniao/">Opinião — em breve</a>
+          <span class="meta">a escrever</span>
+        </li>
+      </ul>
 
-  <script src="js/site.js"></script>
-</body>
+      <div class="nota" id="rodape-do-dia">— carregando —</div>
+    </main>
+
+    <footer>feito com café e teimosia · <span data-ano></span></footer>
+
+    <script src="js/site.js"></script>
+  </body>
 </html>
