@@ -2,7 +2,13 @@
   {
     "titulo": "NA RUA",
     "url": "cronica-na-rua.html",
-    "data": "2025-03-15",
+    "data": "2026-12-22",
     "tipo": "cronica"
+  },
+  {
+    "titulo": "O BODE",
+    "url": "conto-o-bode.html",
+    "data": "2026-12-22",
+    "tipo": "conto"
   }
 ]
