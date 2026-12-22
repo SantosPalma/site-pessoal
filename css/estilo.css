@@ -1,0 +1,112 @@
+:root {
+  --papel:    #F4EDE0;
+  --areia:    #E8DFCB;
+  --tinta:    #1E1B17;
+  --bordo:    #8B2E2E;
+  --musgo:    #3F5233;
+  --mostarda: #C9932B;
+  --terracota:#B5502F;
+  --grafite:  #3A3632;
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono:  "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display: "Fraunces", "Instrument Serif", Georgia, serif;
+
+  --max: 68ch;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--serif);
+  line-height: 1.6;
+  padding: 0 1.25rem;
+}
+
+main { max-width: var(--max); margin: 0 auto; padding: 2rem 0 4rem; }
+
+/* links — nunca azul */
+a, a:link, a:visited { color: var(--bordo); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--terracota); }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .25em 0; }
+h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+
+/* cabeçalho */
+header {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  display: flex; flex-wrap: wrap;
+  gap: 1rem 1.5rem; align-items: baseline;
+  border-bottom: 2px solid var(--tinta);
+}
+header .marca { font-family: var(--mono); font-weight: 700; letter-spacing: .02em; }
+nav a { font-family: var(--mono); font-size: .85rem; margin-right: 1rem; }
+
+/* metadados (data, tags, tempo de leitura) */
+.meta {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--grafite);
+  display: flex; flex-wrap: wrap; gap: .4rem 1rem;
+  margin: .25rem 0 1.5rem;
+}
+.tag { color: var(--musgo); }
+
+/* nota de margem — o "tempero" */
+.nota {
+  font-family: var(--mono);
+  font-size: .82rem;
+  background: var(--areia);
+  border-left: 4px solid var(--mostarda);
+  padding: .6rem .9rem;
+  margin: 1.5rem 0;
+  color: var(--grafite);
+}
+
+/* citação / epígrafe */
+blockquote {
+  border-left: 4px solid var(--bordo);
+  margin: 1.5rem 0;
+  padding: .25rem 0 .25rem 1rem;
+  font-style: italic;
+  color: var(--grafite);
+}
+
+/* código e fórmulas */
+code, pre { font-family: var(--mono); background: var(--areia); padding: .15rem .35rem; border-radius: 3px; }
+pre { padding: 1rem; overflow-x: auto; }
+
+/* rodapé */
+footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  border-top: 1px dashed var(--grafite);
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--grafite);
+}
+
+/* modo noturno — vela/lenha */
+html.noturno {
+  --papel:    #1A1815;
+  --areia:    #2A2622;
+  --tinta:    #EDE6D8;
+  --bordo:    #D06A5E;
+  --musgo:    #8FA37A;
+  --mostarda: #E0B655;
+  --terracota:#E07A4F;
+  --grafite:  #C9BFAD;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color .15s ease; }
+}
