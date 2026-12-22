@@ -39,7 +39,9 @@
     <main>
       <h1>Caderno aberto.</h1>
 
-      <blockquote>Escrever é a principal saída.</blockquote>
+      <blockquote>
+        Escrever é a última saída, a primeira é a revolução.
+      </blockquote>
 
       <p>
         Sou Tiago — estreante na criação literária, interessado no olhar das
@@ -54,24 +56,12 @@
       </p>
 
       <h2>Últimos textos</h2>
-      <ul class="lista">
-        <li>
-          <a href="artigos/">Ensaio — em breve</a>
-          <span class="meta">a escrever</span>
-        </li>
-        <li>
-          <a href="resumos/">Resumo — em breve</a>
-          <span class="meta">a escrever</span>
-        </li>
-        <li>
-          <a href="opiniao/">Opinião — em breve</a>
-          <span class="meta">a escrever</span>
-        </li>
-        <li>
-          <a href="ficcao/">Conto ou crônica — em breve</a>
-          <span class="meta">a escrever</span>
-        </li>
-      </ul>
+      <ul
+        class="lista"
+        data-lista
+        data-json="dados/artigos.json dados/resumos.json dados/opiniao.json dados/ficcao.json"
+        data-limite="5"
+      ></ul>
 
       <div class="nota" id="rodape-do-dia">— carregando —</div>
     </main>

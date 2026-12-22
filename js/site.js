@@ -1,9 +1,13 @@
-// ano no rodapé
+// ============================
+// site.js — Tiago Santos Palma
+// ============================
+
+// --- Ano no rodapé ---
 document.querySelectorAll("[data-ano]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-// tema: localStorage → preferência do sistema → claro
+// --- Tema claro/escuro ---
 const raiz = document.documentElement;
 const botao = document.getElementById("tema");
 const salvo = localStorage.getItem("tema");
@@ -38,7 +42,7 @@ botao?.addEventListener("click", () => {
   atualizarBotao();
 });
 
-// frase rotativa na home
+// --- Frase rotativa na home ---
 const alvoFrase = document.getElementById("rodape-do-dia");
 if (alvoFrase) {
   const frases = [
@@ -51,7 +55,7 @@ if (alvoFrase) {
   alvoFrase.textContent = frases[Math.floor(Math.random() * frases.length)];
 }
 
-// tempo de leitura automático em artigos
+// --- Tempo de leitura automático ---
 document.querySelectorAll("[data-artigo]").forEach((artigo) => {
   const span = artigo.querySelector(".tempo-leitura");
   if (!span) return;
@@ -59,3 +63,87 @@ document.querySelectorAll("[data-artigo]").forEach((artigo) => {
   const min = Math.max(1, Math.round(palavras / 220));
   span.textContent = `${min} min de leitura`;
 });
+
+// --- Listas a partir de JSON ---
+const _cacheJson = new Map();
+
+async function buscarJson(path) {
+  if (_cacheJson.has(path)) return _cacheJson.get(path);
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  _cacheJson.set(path, data);
+  return data;
+}
+
+function formatarData(iso) {
+  if (!iso) return "";
+  const d = new Date(iso + "T12:00:00");
+  if (isNaN(d)) return iso;
+  const meses = [
+    "jan",
+    "fev",
+    "mar",
+    "abr",
+    "mai",
+    "jun",
+    "jul",
+    "ago",
+    "set",
+    "out",
+    "nov",
+    "dez",
+  ];
+  return `${meses[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function criarItemLista(post) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = post.url || "#";
+  a.textContent = post.titulo || "(sem título)";
+  const meta = document.createElement("span");
+  meta.className = "meta";
+  meta.textContent = formatarData(post.data);
+  li.append(a, meta);
+  return li;
+}
+
+async function renderizarLista(ul) {
+  const jsonPaths = (ul.dataset.json || "").split(/\s+/).filter(Boolean);
+  if (jsonPaths.length === 0) return;
+
+  const filtro = ul.dataset.filtro;
+  const limite = parseInt(ul.dataset.limite || "0", 10);
+
+  try {
+    const listas = await Promise.all(jsonPaths.map(buscarJson));
+    let posts = listas.flat();
+
+    if (filtro) {
+      const [campo, valor] = filtro.split("=");
+      posts = posts.filter((p) => p[campo] === valor);
+    }
+
+    posts.sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+    if (limite > 0) posts = posts.slice(0, limite);
+
+    if (posts.length === 0) {
+      const li = document.createElement("li");
+      li.className = "meta";
+      li.textContent = "Nenhum texto ainda.";
+      ul.replaceChildren(li);
+      return;
+    }
+
+    ul.replaceChildren(...posts.map(criarItemLista));
+  } catch (e) {
+    console.error("Erro ao carregar lista", jsonPaths, e);
+    const li = document.createElement("li");
+    li.className = "meta";
+    li.textContent = "Não foi possível carregar os textos.";
+    ul.replaceChildren(li);
+  }
+}
+
+document.querySelectorAll("[data-lista]").forEach(renderizarLista);
