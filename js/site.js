@@ -97,10 +97,10 @@ function formatarData(iso) {
   return `${meses[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-function criarItemLista(post) {
+function criarItemLista(post, base = "") {
   const li = document.createElement("li");
   const a = document.createElement("a");
-  a.href = post.url || "#";
+  a.href = base + (post.url || "#");
   a.textContent = post.titulo || "(sem título)";
   const meta = document.createElement("span");
   meta.className = "meta";
@@ -136,7 +136,8 @@ async function renderizarLista(ul) {
       return;
     }
 
-    ul.replaceChildren(...posts.map(criarItemLista));
+    const base = ul.dataset.base || "";
+    ul.replaceChildren(...posts.map((p) => criarItemLista(p, base)));
   } catch (e) {
     console.error("Erro ao carregar lista", jsonPaths, e);
     const li = document.createElement("li");
